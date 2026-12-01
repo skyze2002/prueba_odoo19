@@ -1,0 +1,14 @@
+# Secretos locales
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Respaldos de base de datos
+backups/
+
+# Sistema / editores
+.DS_Store
+.vscode/
+.idea/
