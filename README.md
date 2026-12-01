@@ -60,13 +60,15 @@ Abrir http://localhost:8069 e ingresar con usuario `admin` y contraseña `admin`
     └── demo_cvi_data/        # Módulo con los datos de la demo (solo XML)
 ```
 
-## Datos de la demo
+## Datos incluidos
 
-| Producto | Stock inicial | Para mostrar |
+| Producto | Stock inicial | Configuración |
 |---|---|---|
-| Laptop, monitor, mouse, teclado | Sí | Venta → entrega → factura con IGV |
-| Impresora multifuncional | 0 (regla mín. 2 / máx. 6) | Reabastecimiento → compra → recepción |
-| Silla ergonómica | 0 (ruta MTO + Comprar) | La venta genera la compra al proveedor |
-| Servicio de instalación | — | Se factura al confirmar el pedido |
+| Laptop, monitor, mouse, teclado | Sí | Almacenables; reglas mín./máx. en laptop y mouse |
+| Impresora multifuncional | 0 | Regla mín. 2 / máx. 6 |
+| Silla ergonómica | 0 | Rutas MTO + Comprar |
+| Servicio de instalación | — | Servicio, facturado al confirmar |
+
+Además: empresa, 3 proveedores y 3 clientes con RUC, categorías con costo promedio (AVCO).
 
 Todos los nombres, RUC y correos son ficticios.
