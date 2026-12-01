@@ -5,8 +5,10 @@ COMPOSE := docker compose
 EXEC    := $(COMPOSE) exec odoo odoo
 
 # Apps de la demo: Ventas, Compras, Inventario y Facturación
-MODULES   := sale_management purchase stock account
-ODOO_LANG := es_419
+MODULES      := sale_management purchase stock account
+ODOO_LANG    := es_419
+# País de la empresa: al instalar `account` Odoo instala su localización (l10n_pe)
+ODOO_COUNTRY := PE
 
 .PHONY: help setup up down restart logs ps init-db reset-db destroy
 
@@ -32,7 +34,7 @@ ps: ## Estado de los contenedores
 	$(COMPOSE) ps
 
 init-db: ## Crea la base de la demo e instala las apps
-	$(EXEC) db init $(ODOO_DB) $(INIT_FLAGS) --language $(ODOO_LANG) --password $(ODOO_ADMIN_PASSWORD)
+	$(EXEC) db init $(ODOO_DB) $(INIT_FLAGS) --language $(ODOO_LANG) --country $(ODOO_COUNTRY) --password $(ODOO_ADMIN_PASSWORD)
 	$(EXEC) module install -d $(ODOO_DB) $(MODULES)
 	$(COMPOSE) restart odoo
 
