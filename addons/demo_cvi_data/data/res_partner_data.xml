@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Contactos ficticios. RUC generados con dígito verificador válido.
+         supplier_rank / customer_rank hacen que aparezcan como proveedor / cliente. -->
+
+    <!-- ========== Proveedores ========== -->
+    <record id="partner_prov_importadora" model="res.partner">
+        <field name="name">Importadora Tecnológica del Pacífico S.A.C.</field>
+        <field name="is_company" eval="True"/>
+        <field name="l10n_latam_identification_type_id" ref="l10n_pe.it_RUC"/>
+        <field name="vat">20492941469</field>
+        <field name="street">Av. Argentina 3093</field>
+        <field name="country_id" ref="base.pe"/>
+        <field name="state_id" ref="base.state_pe_07"/>
+        <field name="city_id" ref="l10n_pe.city_pe_0701"/>
+        <field name="l10n_pe_district" ref="l10n_pe.district_pe_070101"/>
+        <field name="email">compras@importadora-pacifico.example</field>
+        <field name="supplier_rank">1</field>
+        <field name="property_supplier_payment_term_id" ref="account.account_payment_term_30days"/>
+    </record>
+
+    <record id="partner_prov_accesorios" model="res.partner">
+        <field name="name">Mayorista de Accesorios Lima S.A.C.</field>
+        <field name="is_company" eval="True"/>
+        <field name="l10n_latam_identification_type_id" ref="l10n_pe.it_RUC"/>
+        <field name="vat">20541540998</field>
+        <field name="street">Av. Nicolás Ayllón 4570</field>
+        <field name="country_id" ref="base.pe"/>
+        <field name="state_id" ref="base.state_pe_15"/>
+        <field name="city_id" ref="l10n_pe.city_pe_1501"/>
+        <field name="l10n_pe_district" ref="l10n_pe.district_pe_150103"/>
+        <field name="email">ventas@mayorista-accesorios.example</field>
+        <field name="supplier_rank">1</field>
+        <field name="property_supplier_payment_term_id" ref="account.account_payment_term_15days"/>
+    </record>
+
+    <record id="partner_prov_muebles" model="res.partner">
+        <field name="name">Muebles de Oficina del Sur E.I.R.L.</field>
+        <field name="is_company" eval="True"/>
+        <field name="l10n_latam_identification_type_id" ref="l10n_pe.it_RUC"/>
+        <field name="vat">20313187617</field>
+        <field name="street">Calle Mercaderes 212</field>
+        <field name="country_id" ref="base.pe"/>
+        <field name="state_id" ref="base.state_pe_04"/>
+        <field name="city_id" ref="l10n_pe.city_pe_0401"/>
+        <field name="l10n_pe_district" ref="l10n_pe.district_pe_040101"/>
+        <field name="email">pedidos@muebles-sur.example</field>
+        <field name="supplier_rank">1</field>
+        <field name="property_supplier_payment_term_id" ref="account.account_payment_term_30days"/>
+    </record>
+
+    <!-- ========== Clientes ========== -->
+    <record id="partner_cli_consultora" model="res.partner">
+        <field name="name">Consultora Horizonte S.A.C.</field>
+        <field name="is_company" eval="True"/>
+        <field name="l10n_latam_identification_type_id" ref="l10n_pe.it_RUC"/>
+        <field name="vat">20160196671</field>
+        <field name="street">Av. Camino Real 456, Piso 8</field>
+        <field name="country_id" ref="base.pe"/>
+        <field name="state_id" ref="base.state_pe_15"/>
+        <field name="city_id" ref="l10n_pe.city_pe_1501"/>
+        <field name="l10n_pe_district" ref="l10n_pe.district_pe_150131"/>
+        <field name="email">logistica@consultora-horizonte.example</field>
+        <field name="customer_rank">1</field>
+        <field name="property_payment_term_id" ref="account.account_payment_term_30days"/>
+    </record>
+
+    <record id="partner_cli_estudio" model="res.partner">
+        <field name="name">Estudio Contable Miraflores S.A.C.</field>
+        <field name="is_company" eval="True"/>
+        <field name="l10n_latam_identification_type_id" ref="l10n_pe.it_RUC"/>
+        <field name="vat">20498263896</field>
+        <field name="street">Calle Schell 343</field>
+        <field name="country_id" ref="base.pe"/>
+        <field name="state_id" ref="base.state_pe_15"/>
+        <field name="city_id" ref="l10n_pe.city_pe_1501"/>
+        <field name="l10n_pe_district" ref="l10n_pe.district_pe_150122"/>
+        <field name="email">administracion@estudio-miraflores.example</field>
+        <field name="customer_rank">1</field>
+        <field name="property_payment_term_id" ref="account.account_payment_term_immediate"/>
+    </record>
+
+    <record id="partner_cli_instituto" model="res.partner">
+        <field name="name">Instituto Educativo Los Olivos S.A.C.</field>
+        <field name="is_company" eval="True"/>
+        <field name="l10n_latam_identification_type_id" ref="l10n_pe.it_RUC"/>
+        <field name="vat">20136322711</field>
+        <field name="street">Av. Primavera 1878</field>
+        <field name="country_id" ref="base.pe"/>
+        <field name="state_id" ref="base.state_pe_15"/>
+        <field name="city_id" ref="l10n_pe.city_pe_1501"/>
+        <field name="l10n_pe_district" ref="l10n_pe.district_pe_150140"/>
+        <field name="email">compras@instituto-losolivos.example</field>
+        <field name="customer_rank">1</field>
+        <field name="property_payment_term_id" ref="account.account_payment_term_15days"/>
+    </record>
+</odoo>

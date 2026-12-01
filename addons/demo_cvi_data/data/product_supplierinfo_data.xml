@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Lista de precios de proveedor: Odoo la usa para proponer proveedor,
+         precio y fecha de llegada (delay = días de entrega) en las compras. -->
+    <record id="supplierinfo_laptop" model="product.supplierinfo">
+        <field name="product_tmpl_id" ref="product_laptop_product_template"/>
+        <field name="partner_id" ref="partner_prov_importadora"/>
+        <field name="price">2450.00</field>
+        <field name="delay">7</field>
+    </record>
+
+    <record id="supplierinfo_monitor" model="product.supplierinfo">
+        <field name="product_tmpl_id" ref="product_monitor_product_template"/>
+        <field name="partner_id" ref="partner_prov_importadora"/>
+        <field name="price">420.00</field>
+        <field name="delay">7</field>
+    </record>
+
+    <record id="supplierinfo_impresora" model="product.supplierinfo">
+        <field name="product_tmpl_id" ref="product_impresora_product_template"/>
+        <field name="partner_id" ref="partner_prov_importadora"/>
+        <field name="price">780.00</field>
+        <field name="delay">10</field>
+    </record>
+
+    <record id="supplierinfo_mouse" model="product.supplierinfo">
+        <field name="product_tmpl_id" ref="product_mouse_product_template"/>
+        <field name="partner_id" ref="partner_prov_accesorios"/>
+        <field name="price">22.00</field>
+        <field name="delay">3</field>
+    </record>
+
+    <record id="supplierinfo_teclado" model="product.supplierinfo">
+        <field name="product_tmpl_id" ref="product_teclado_product_template"/>
+        <field name="partner_id" ref="partner_prov_accesorios"/>
+        <field name="price">30.00</field>
+        <field name="delay">3</field>
+    </record>
+
+    <record id="supplierinfo_silla" model="product.supplierinfo">
+        <field name="product_tmpl_id" ref="product_silla_product_template"/>
+        <field name="partner_id" ref="partner_prov_muebles"/>
+        <field name="price">520.00</field>
+        <field name="delay">5</field>
+    </record>
+</odoo>

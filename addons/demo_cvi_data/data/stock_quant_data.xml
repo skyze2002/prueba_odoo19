@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- noupdate: el stock inicial se carga una sola vez al instalar.
+     Actualizar el módulo no debe volver a sumar inventario. -->
+<odoo noupdate="1">
+    <!-- Conteo inicial en WH/Stock (impresora y silla quedan en 0 a propósito) -->
+    <record id="quant_laptop" model="stock.quant">
+        <field name="product_id" ref="product_laptop"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">12</field>
+    </record>
+
+    <record id="quant_monitor" model="stock.quant">
+        <field name="product_id" ref="product_monitor"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">20</field>
+    </record>
+
+    <record id="quant_mouse" model="stock.quant">
+        <field name="product_id" ref="product_mouse"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">60</field>
+    </record>
+
+    <record id="quant_teclado" model="stock.quant">
+        <field name="product_id" ref="product_teclado"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">40</field>
+    </record>
+
+    <!-- Aplica el conteo: genera los movimientos de ajuste de inventario -->
+    <function model="stock.quant" name="action_apply_inventory">
+        <function model="stock.quant" name="search" eval="[[('id', 'in', [
+            ref('quant_laptop'),
+            ref('quant_monitor'),
+            ref('quant_mouse'),
+            ref('quant_teclado'),
+        ])]]"/>
+    </function>
+</odoo>

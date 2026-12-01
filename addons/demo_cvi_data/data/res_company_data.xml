@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Empresa ficticia de la demo: distribuidora de tecnología en Lima.
+         El RUC es ficticio, generado con dígito verificador válido. -->
+    <record id="base.main_partner" model="res.partner">
+        <field name="l10n_latam_identification_type_id" ref="l10n_pe.it_RUC"/>
+        <field name="vat">20081836583</field>
+        <field name="street">Av. José Larco 1250, Of. 501</field>
+        <field name="country_id" ref="base.pe"/>
+        <field name="state_id" ref="base.state_pe_15"/>
+        <field name="city_id" ref="l10n_pe.city_pe_1501"/>
+        <field name="l10n_pe_district" ref="l10n_pe.district_pe_150122"/>
+        <field name="email">ventas@distribuidora-andina.example</field>
+    </record>
+
+    <record id="base.main_company" model="res.company">
+        <field name="name">Distribuidora Andina de Tecnología S.A.C.</field>
+    </record>
+</odoo>

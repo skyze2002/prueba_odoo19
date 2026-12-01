@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- La ruta "Reabastecer sobre pedido (MTO)" viene archivada en Odoo.
+         La activamos para que una venta pueda generar su propia compra. -->
+    <record id="stock.route_warehouse0_mto" model="stock.route">
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

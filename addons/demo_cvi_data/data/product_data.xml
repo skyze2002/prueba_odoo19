@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Precios en soles, sin IGV (el impuesto lo agrega Odoo con la configuración por defecto).
+         Productos almacenables: se facturan según lo entregado (venta) y lo recibido (compra). -->
+
+    <!-- ========== Equipos de cómputo ========== -->
+    <record id="product_laptop" model="product.product">
+        <field name="name">Laptop 14" Core i5 16GB RAM</field>
+        <field name="default_code">LAP-14-I5</field>
+        <field name="categ_id" ref="categ_computo"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">3200.00</field>
+        <field name="standard_price">2450.00</field>
+        <field name="invoice_policy">delivery</field>
+        <field name="purchase_method">receive</field>
+    </record>
+
+    <record id="product_monitor" model="product.product">
+        <field name="name">Monitor 24" Full HD</field>
+        <field name="default_code">MON-24-FHD</field>
+        <field name="categ_id" ref="categ_computo"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">650.00</field>
+        <field name="standard_price">420.00</field>
+        <field name="invoice_policy">delivery</field>
+        <field name="purchase_method">receive</field>
+    </record>
+
+    <!-- Sin stock inicial y con regla mín./máx.: muestra el reabastecimiento automático -->
+    <record id="product_impresora" model="product.product">
+        <field name="name">Impresora multifuncional láser</field>
+        <field name="default_code">IMP-MF-LAS</field>
+        <field name="categ_id" ref="categ_computo"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">1100.00</field>
+        <field name="standard_price">780.00</field>
+        <field name="invoice_policy">delivery</field>
+        <field name="purchase_method">receive</field>
+    </record>
+
+    <!-- ========== Accesorios ========== -->
+    <record id="product_mouse" model="product.product">
+        <field name="name">Mouse inalámbrico</field>
+        <field name="default_code">ACC-MOUSE</field>
+        <field name="categ_id" ref="categ_accesorios"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">45.00</field>
+        <field name="standard_price">22.00</field>
+        <field name="invoice_policy">delivery</field>
+        <field name="purchase_method">receive</field>
+    </record>
+
+    <record id="product_teclado" model="product.product">
+        <field name="name">Teclado USB en español</field>
+        <field name="default_code">ACC-TECLADO</field>
+        <field name="categ_id" ref="categ_accesorios"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">60.00</field>
+        <field name="standard_price">30.00</field>
+        <field name="invoice_policy">delivery</field>
+        <field name="purchase_method">receive</field>
+    </record>
+
+    <!-- ========== Mobiliario ========== -->
+    <!-- Bajo pedido (MTO + Comprar): al confirmar una venta se genera la compra al proveedor -->
+    <record id="product_silla" model="product.product">
+        <field name="name">Silla ergonómica</field>
+        <field name="default_code">MOB-SILLA-ERG</field>
+        <field name="categ_id" ref="categ_mobiliario"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">890.00</field>
+        <field name="standard_price">520.00</field>
+        <field name="invoice_policy">delivery</field>
+        <field name="purchase_method">receive</field>
+        <field name="route_ids" eval="[Command.set([
+            ref('stock.route_warehouse0_mto'),
+            ref('purchase_stock.route_warehouse0_buy'),
+        ])]"/>
+    </record>
+
+    <!-- ========== Servicios ========== -->
+    <record id="product_instalacion" model="product.product">
+        <field name="name">Servicio de instalación y configuración</field>
+        <field name="default_code">SRV-INST</field>
+        <field name="categ_id" ref="categ_servicios"/>
+        <field name="type">service</field>
+        <field name="list_price">150.00</field>
+        <field name="invoice_policy">order</field>
+    </record>
+</odoo>

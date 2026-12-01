@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Reglas de reabastecimiento mín./máx. en el almacén principal (WH/Stock).
+         Si el stock previsto baja del mínimo, Odoo propone comprar hasta el máximo.
+         trigger "manual": la sugerencia aparece en Inventario > Reabastecimiento y
+         se confirma en vivo durante la demo (con "auto" la crearía el cron diario). -->
+    <record id="orderpoint_laptop" model="stock.warehouse.orderpoint">
+        <field name="product_id" ref="product_laptop"/>
+        <field name="warehouse_id" ref="stock.warehouse0"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="product_min_qty">5</field>
+        <field name="product_max_qty">15</field>
+        <field name="trigger">manual</field>
+    </record>
+
+    <record id="orderpoint_mouse" model="stock.warehouse.orderpoint">
+        <field name="product_id" ref="product_mouse"/>
+        <field name="warehouse_id" ref="stock.warehouse0"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="product_min_qty">20</field>
+        <field name="product_max_qty">80</field>
+        <field name="trigger">manual</field>
+    </record>
+
+    <record id="orderpoint_impresora" model="stock.warehouse.orderpoint">
+        <field name="product_id" ref="product_impresora"/>
+        <field name="warehouse_id" ref="stock.warehouse0"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="product_min_qty">2</field>
+        <field name="product_max_qty">6</field>
+        <field name="trigger">manual</field>
+    </record>
+</odoo>
