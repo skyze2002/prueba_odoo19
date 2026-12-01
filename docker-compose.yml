@@ -22,12 +22,18 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    # Una sola base, sin selector ni gestor web de bases de datos.
+    # (No usar --database: haría que el servidor cree la base al arrancar, saltándose `make init-db`)
+    command: --db-filter=^${ODOO_DB}$$ --no-database-list
     ports:
-      - "${ODOO_PORT}:8069"
+      # Solo accesible desde esta máquina
+      - "127.0.0.1:${ODOO_PORT}:8069"
     environment:
-      HOST: db
-      USER: ${POSTGRES_USER}
-      PASSWORD: ${POSTGRES_PASSWORD}
+      # Variables estándar de libpq: las usan el servidor y los comandos `odoo db` / `odoo module`
+      PGHOST: db
+      PGPORT: "5432"
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - odoo-data:/var/lib/odoo
       - ./config:/etc/odoo:ro
