@@ -1,96 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Precios en soles, sin IGV (el impuesto lo agrega Odoo con la configuración por defecto).
+    <!-- Snacks vendidos por bolsa (unidad). Precios en soles, sin IGV.
          Productos almacenables: se facturan según lo entregado (venta) y lo recibido (compra). -->
-
-    <!-- ========== Equipos de cómputo ========== -->
-    <record id="product_laptop" model="product.product">
-        <field name="name">Laptop 14" Core i5 16GB RAM</field>
-        <field name="default_code">LAP-14-I5</field>
-        <field name="categ_id" ref="categ_computo"/>
+    <record id="product_papas" model="product.product">
+        <field name="name">Papas fritas clásicas 150 g</field>
+        <field name="default_code">SNK-PAPA-150</field>
+        <field name="categ_id" ref="categ_snacks"/>
         <field name="type">consu</field>
         <field name="is_storable" eval="True"/>
-        <field name="list_price">3200.00</field>
-        <field name="standard_price">2450.00</field>
+        <field name="list_price">6.50</field>
+        <field name="standard_price">3.80</field>
         <field name="invoice_policy">delivery</field>
         <field name="purchase_method">receive</field>
     </record>
 
-    <record id="product_monitor" model="product.product">
-        <field name="name">Monitor 24" Full HD</field>
-        <field name="default_code">MON-24-FHD</field>
-        <field name="categ_id" ref="categ_computo"/>
+    <record id="product_mixto" model="product.product">
+        <field name="name">Mixto en bolsa 150 g</field>
+        <field name="default_code">SNK-MIXTO-150</field>
+        <field name="categ_id" ref="categ_snacks"/>
         <field name="type">consu</field>
         <field name="is_storable" eval="True"/>
-        <field name="list_price">650.00</field>
-        <field name="standard_price">420.00</field>
+        <field name="list_price">7.00</field>
+        <field name="standard_price">4.20</field>
         <field name="invoice_policy">delivery</field>
         <field name="purchase_method">receive</field>
     </record>
 
-    <!-- Sin stock inicial y con regla mín./máx.: muestra el reabastecimiento automático -->
-    <record id="product_impresora" model="product.product">
-        <field name="name">Impresora multifuncional láser</field>
-        <field name="default_code">IMP-MF-LAS</field>
-        <field name="categ_id" ref="categ_computo"/>
+    <record id="product_tocino" model="product.product">
+        <field name="name">Tocino crocante 100 g</field>
+        <field name="default_code">SNK-TOCINO-100</field>
+        <field name="categ_id" ref="categ_snacks"/>
         <field name="type">consu</field>
         <field name="is_storable" eval="True"/>
-        <field name="list_price">1100.00</field>
-        <field name="standard_price">780.00</field>
+        <field name="list_price">9.00</field>
+        <field name="standard_price">5.60</field>
         <field name="invoice_policy">delivery</field>
         <field name="purchase_method">receive</field>
     </record>
 
-    <!-- ========== Accesorios ========== -->
-    <record id="product_mouse" model="product.product">
-        <field name="name">Mouse inalámbrico</field>
-        <field name="default_code">ACC-MOUSE</field>
-        <field name="categ_id" ref="categ_accesorios"/>
+    <record id="product_chifles" model="product.product">
+        <field name="name">Chifles 150 g</field>
+        <field name="default_code">SNK-CHIFLE-150</field>
+        <field name="categ_id" ref="categ_snacks"/>
         <field name="type">consu</field>
         <field name="is_storable" eval="True"/>
-        <field name="list_price">45.00</field>
-        <field name="standard_price">22.00</field>
+        <field name="list_price">5.50</field>
+        <field name="standard_price">3.10</field>
         <field name="invoice_policy">delivery</field>
         <field name="purchase_method">receive</field>
     </record>
 
-    <record id="product_teclado" model="product.product">
-        <field name="name">Teclado USB en español</field>
-        <field name="default_code">ACC-TECLADO</field>
-        <field name="categ_id" ref="categ_accesorios"/>
+    <record id="product_camote" model="product.product">
+        <field name="name">Camote frito 150 g</field>
+        <field name="default_code">SNK-CAMOTE-150</field>
+        <field name="categ_id" ref="categ_snacks"/>
         <field name="type">consu</field>
         <field name="is_storable" eval="True"/>
-        <field name="list_price">60.00</field>
-        <field name="standard_price">30.00</field>
+        <field name="list_price">6.00</field>
+        <field name="standard_price">3.50</field>
         <field name="invoice_policy">delivery</field>
         <field name="purchase_method">receive</field>
     </record>
 
-    <!-- ========== Mobiliario ========== -->
-    <!-- Bajo pedido (MTO + Comprar): al confirmar una venta se genera la compra al proveedor -->
-    <record id="product_silla" model="product.product">
-        <field name="name">Silla ergonómica</field>
-        <field name="default_code">MOB-SILLA-ERG</field>
-        <field name="categ_id" ref="categ_mobiliario"/>
+    <record id="product_mani" model="product.product">
+        <field name="name">Maní salado 150 g</field>
+        <field name="default_code">SNK-MANI-150</field>
+        <field name="categ_id" ref="categ_snacks"/>
         <field name="type">consu</field>
         <field name="is_storable" eval="True"/>
-        <field name="list_price">890.00</field>
-        <field name="standard_price">520.00</field>
+        <field name="list_price">4.50</field>
+        <field name="standard_price">2.40</field>
         <field name="invoice_policy">delivery</field>
         <field name="purchase_method">receive</field>
-        <field name="route_ids" eval="[Command.set([
-            ref('stock.route_warehouse0_mto'),
-            ref('purchase_stock.route_warehouse0_buy'),
-        ])]"/>
-    </record>
-
-    <!-- ========== Servicios ========== -->
-    <record id="product_instalacion" model="product.product">
-        <field name="name">Servicio de instalación y configuración</field>
-        <field name="default_code">SRV-INST</field>
-        <field name="categ_id" ref="categ_servicios"/>
-        <field name="type">service</field>
-        <field name="list_price">150.00</field>
-        <field name="invoice_policy">order</field>
     </record>
 </odoo>

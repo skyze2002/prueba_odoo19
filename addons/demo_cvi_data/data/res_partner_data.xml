@@ -4,8 +4,8 @@
          supplier_rank / customer_rank hacen que aparezcan como proveedor / cliente. -->
 
     <!-- ========== Proveedores ========== -->
-    <record id="partner_prov_importadora" model="res.partner">
-        <field name="name">Importadora Tecnológica del Pacífico S.A.C.</field>
+    <record id="partner_prov_snacks" model="res.partner">
+        <field name="name">Snacks del Pacífico S.A.C.</field>
         <field name="is_company" eval="True"/>
         <field name="l10n_latam_identification_type_id" ref="l10n_pe.it_RUC"/>
         <field name="vat">20492941469</field>
@@ -14,13 +14,13 @@
         <field name="state_id" ref="base.state_pe_07"/>
         <field name="city_id" ref="l10n_pe.city_pe_0701"/>
         <field name="l10n_pe_district" ref="l10n_pe.district_pe_070101"/>
-        <field name="email">compras@importadora-pacifico.example</field>
+        <field name="email">ventas@snacks-pacifico.example</field>
         <field name="supplier_rank">1</field>
         <field name="property_supplier_payment_term_id" ref="account.account_payment_term_30days"/>
     </record>
 
-    <record id="partner_prov_accesorios" model="res.partner">
-        <field name="name">Mayorista de Accesorios Lima S.A.C.</field>
+    <record id="partner_prov_norte" model="res.partner">
+        <field name="name">Chifles y Maní del Norte S.A.C.</field>
         <field name="is_company" eval="True"/>
         <field name="l10n_latam_identification_type_id" ref="l10n_pe.it_RUC"/>
         <field name="vat">20541540998</field>
@@ -29,13 +29,13 @@
         <field name="state_id" ref="base.state_pe_15"/>
         <field name="city_id" ref="l10n_pe.city_pe_1501"/>
         <field name="l10n_pe_district" ref="l10n_pe.district_pe_150103"/>
-        <field name="email">ventas@mayorista-accesorios.example</field>
+        <field name="email">pedidos@chifles-norte.example</field>
         <field name="supplier_rank">1</field>
         <field name="property_supplier_payment_term_id" ref="account.account_payment_term_15days"/>
     </record>
 
-    <record id="partner_prov_muebles" model="res.partner">
-        <field name="name">Muebles de Oficina del Sur E.I.R.L.</field>
+    <record id="partner_prov_carnicos" model="res.partner">
+        <field name="name">Cárnicos Crocantes del Sur E.I.R.L.</field>
         <field name="is_company" eval="True"/>
         <field name="l10n_latam_identification_type_id" ref="l10n_pe.it_RUC"/>
         <field name="vat">20313187617</field>
@@ -44,29 +44,29 @@
         <field name="state_id" ref="base.state_pe_04"/>
         <field name="city_id" ref="l10n_pe.city_pe_0401"/>
         <field name="l10n_pe_district" ref="l10n_pe.district_pe_040101"/>
-        <field name="email">pedidos@muebles-sur.example</field>
+        <field name="email">ventas@carnicos-sur.example</field>
         <field name="supplier_rank">1</field>
         <field name="property_supplier_payment_term_id" ref="account.account_payment_term_30days"/>
     </record>
 
     <!-- ========== Clientes ========== -->
-    <record id="partner_cli_consultora" model="res.partner">
-        <field name="name">Consultora Horizonte S.A.C.</field>
+    <record id="partner_cli_minimarket" model="res.partner">
+        <field name="name">Minimarkets La Esquina S.A.C.</field>
         <field name="is_company" eval="True"/>
         <field name="l10n_latam_identification_type_id" ref="l10n_pe.it_RUC"/>
         <field name="vat">20160196671</field>
-        <field name="street">Av. Camino Real 456, Piso 8</field>
+        <field name="street">Av. Camino Real 456</field>
         <field name="country_id" ref="base.pe"/>
         <field name="state_id" ref="base.state_pe_15"/>
         <field name="city_id" ref="l10n_pe.city_pe_1501"/>
         <field name="l10n_pe_district" ref="l10n_pe.district_pe_150131"/>
-        <field name="email">logistica@consultora-horizonte.example</field>
+        <field name="email">compras@minimarkets-esquina.example</field>
         <field name="customer_rank">1</field>
         <field name="property_payment_term_id" ref="account.account_payment_term_30days"/>
     </record>
 
-    <record id="partner_cli_estudio" model="res.partner">
-        <field name="name">Estudio Contable Miraflores S.A.C.</field>
+    <record id="partner_cli_bodega" model="res.partner">
+        <field name="name">Bodega Doña Rosa E.I.R.L.</field>
         <field name="is_company" eval="True"/>
         <field name="l10n_latam_identification_type_id" ref="l10n_pe.it_RUC"/>
         <field name="vat">20498263896</field>
@@ -75,13 +75,13 @@
         <field name="state_id" ref="base.state_pe_15"/>
         <field name="city_id" ref="l10n_pe.city_pe_1501"/>
         <field name="l10n_pe_district" ref="l10n_pe.district_pe_150122"/>
-        <field name="email">administracion@estudio-miraflores.example</field>
+        <field name="email">bodega@dona-rosa.example</field>
         <field name="customer_rank">1</field>
         <field name="property_payment_term_id" ref="account.account_payment_term_immediate"/>
     </record>
 
-    <record id="partner_cli_instituto" model="res.partner">
-        <field name="name">Instituto Educativo Los Olivos S.A.C.</field>
+    <record id="partner_cli_distribuidor" model="res.partner">
+        <field name="name">Distribuidora Surcana S.A.C.</field>
         <field name="is_company" eval="True"/>
         <field name="l10n_latam_identification_type_id" ref="l10n_pe.it_RUC"/>
         <field name="vat">20136322711</field>
@@ -90,7 +90,7 @@
         <field name="state_id" ref="base.state_pe_15"/>
         <field name="city_id" ref="l10n_pe.city_pe_1501"/>
         <field name="l10n_pe_district" ref="l10n_pe.district_pe_150140"/>
-        <field name="email">compras@instituto-losolivos.example</field>
+        <field name="email">logistica@distribuidora-surcana.example</field>
         <field name="customer_rank">1</field>
         <field name="property_payment_term_id" ref="account.account_payment_term_15days"/>
     </record>

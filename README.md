@@ -62,13 +62,14 @@ Abrir http://localhost:8069 e ingresar con usuario `admin` y contraseña `admin`
 
 ## Datos incluidos
 
+Empresa ficticia **Papas S.A.C.**, distribuidora de snacks en bolsa en Lima.
+
 | Producto | Stock inicial | Configuración |
 |---|---|---|
-| Laptop, monitor, mouse, teclado | Sí | Almacenables; reglas mín./máx. en laptop y mouse |
-| Impresora multifuncional | 0 | Regla mín. 2 / máx. 6 |
-| Silla ergonómica | 0 | Rutas MTO + Comprar |
-| Servicio de instalación | — | Servicio, facturado al confirmar |
+| Papas fritas clásicas 150 g | 200 | Regla mín. 300 / máx. 1000 (queda bajo el mínimo) |
+| Mixto en bolsa 150 g | 1000 | Regla mín. 200 / máx. 1500 |
+| Tocino crocante, chifles, camote frito, maní salado | 1000 c/u | — |
 
-Además: empresa, 3 proveedores y 3 clientes con RUC, categorías con costo promedio (AVCO).
+Además: 3 proveedores y 3 clientes con RUC, y la categoría "Snacks en bolsa" con costo promedio (AVCO).
 
 Todos los nombres, RUC y correos son ficticios.

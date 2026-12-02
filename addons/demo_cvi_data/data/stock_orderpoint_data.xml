@@ -4,30 +4,24 @@
          Si el stock previsto baja del mínimo, Odoo propone comprar hasta el máximo.
          trigger "manual": la sugerencia aparece en Inventario > Reabastecimiento y
          se confirma en vivo durante la demo (con "auto" la crearía el cron diario). -->
-    <record id="orderpoint_laptop" model="stock.warehouse.orderpoint">
-        <field name="product_id" ref="product_laptop"/>
+
+    <!-- Papas: 200 en stock < mínimo 300 → Odoo sugiere comprar 800 (hasta 1000) -->
+    <record id="orderpoint_papas" model="stock.warehouse.orderpoint">
+        <field name="product_id" ref="product_papas"/>
         <field name="warehouse_id" ref="stock.warehouse0"/>
         <field name="location_id" ref="stock.stock_location_stock"/>
-        <field name="product_min_qty">5</field>
-        <field name="product_max_qty">15</field>
+        <field name="product_min_qty">300</field>
+        <field name="product_max_qty">1000</field>
         <field name="trigger">manual</field>
     </record>
 
-    <record id="orderpoint_mouse" model="stock.warehouse.orderpoint">
-        <field name="product_id" ref="product_mouse"/>
+    <!-- Mixto: 1000 en stock, por encima del mínimo → no sugiere compra -->
+    <record id="orderpoint_mixto" model="stock.warehouse.orderpoint">
+        <field name="product_id" ref="product_mixto"/>
         <field name="warehouse_id" ref="stock.warehouse0"/>
         <field name="location_id" ref="stock.stock_location_stock"/>
-        <field name="product_min_qty">20</field>
-        <field name="product_max_qty">80</field>
-        <field name="trigger">manual</field>
-    </record>
-
-    <record id="orderpoint_impresora" model="stock.warehouse.orderpoint">
-        <field name="product_id" ref="product_impresora"/>
-        <field name="warehouse_id" ref="stock.warehouse0"/>
-        <field name="location_id" ref="stock.stock_location_stock"/>
-        <field name="product_min_qty">2</field>
-        <field name="product_max_qty">6</field>
+        <field name="product_min_qty">200</field>
+        <field name="product_max_qty">1500</field>
         <field name="trigger">manual</field>
     </record>
 </odoo>

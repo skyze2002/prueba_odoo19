@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- El almacén se crea con el nombre que tenía la empresa al instalar Inventario
+         ("My Company"); lo renombramos para que los documentos muestren el nuestro. -->
+    <record id="stock.warehouse0" model="stock.warehouse">
+        <field name="name">Papas S.A.C.</field>
+    </record>
+</odoo>

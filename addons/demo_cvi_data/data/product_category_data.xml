@@ -1,22 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <!-- Costo promedio (AVCO): el costo del producto se recalcula con cada recepción -->
-    <record id="categ_computo" model="product.category">
-        <field name="name">Equipos de cómputo</field>
+    <record id="categ_snacks" model="product.category">
+        <field name="name">Snacks en bolsa</field>
         <field name="property_cost_method">average</field>
-    </record>
-
-    <record id="categ_accesorios" model="product.category">
-        <field name="name">Accesorios</field>
-        <field name="property_cost_method">average</field>
-    </record>
-
-    <record id="categ_mobiliario" model="product.category">
-        <field name="name">Mobiliario de oficina</field>
-        <field name="property_cost_method">average</field>
-    </record>
-
-    <record id="categ_servicios" model="product.category">
-        <field name="name">Servicios</field>
     </record>
 </odoo>
