@@ -21,33 +21,41 @@ cp .env.example .env
 docker compose up -d
 ```
 
-**3. Crear la base de datos** en español, con Perú como país de la empresa:
+**3. Detener el servidor Odoo** mientras se crea la base, para que sus tareas programadas no interfieran con la instalación:
 
 ```bash
-docker compose exec odoo odoo db init demo --language es_419 --country PE --password admin
+docker compose stop odoo
 ```
 
-**4. Instalar las apps** (Ventas, Compras, Inventario y Facturación):
+Los pasos 4 a 6 corren en un contenedor temporal (`run --rm`). `--entrypoint odoo` evita que el script de la imagen agregue argumentos de conexión al final del comando.
+
+**4. Crear la base de datos** en español, con Perú como país de la empresa:
 
 ```bash
-docker compose exec odoo odoo module install -d demo sale_management purchase stock account
+docker compose run --rm --entrypoint odoo odoo db init demo --language es_419 --country PE --password admin
 ```
 
-**5. Cargar los datos de la demo** (empresa, contactos, productos, stock y reglas de reabastecimiento):
+**5. Instalar las apps** (Ventas, Compras, Inventario y Facturación):
 
 ```bash
-docker compose exec odoo odoo module install -d demo demo_cvi_data
+docker compose run --rm --entrypoint odoo odoo module install -d demo sale_management purchase stock account
 ```
 
-**6. Reiniciar Odoo** para que tome la base nueva:
+**6. Cargar los datos de la demo** (empresa, contactos, productos, stock y reglas de reabastecimiento):
 
 ```bash
-docker compose restart odoo
+docker compose run --rm --entrypoint odoo odoo module install -d demo demo_cvi_data
+```
+
+**7. Volver a levantar Odoo:**
+
+```bash
+docker compose up -d odoo
 ```
 
 Abrir http://localhost:8069 e ingresar con usuario `admin` y contraseña `admin`.
 
-> Los pasos 3 a 6 equivalen a `make init-db`. Ejecutar `make help` para ver todos los atajos.
+> Los pasos 3 a 7 equivalen a `make init-db`. Ejecutar `make help` para ver todos los atajos.
 
 ## Estructura
 
